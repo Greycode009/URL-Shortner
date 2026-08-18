@@ -8,3 +8,8 @@ export const generateShortCode = () => {
   }
   return shortCode;
 };
+
+export const createShortUrlService = async (url) => {
+  const shortCode = generateShortCode();
+  return { url, shortCode };
+};
