@@ -8,7 +8,9 @@ const Url = sequelize.define("Url", {
   },
   shortCode: {
     type: DataTypes.STRING(6),
-    allowNull:false,
-    unique:true
+    allowNull: false,
+    unique: true,
   },
 });
+
+export default Url;
