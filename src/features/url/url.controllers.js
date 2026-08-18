@@ -11,7 +11,19 @@ export const createShortUrl = async (req, res) => {
     });
   }
 
-  const result = await createShortUrlService(url);
+  try {
+    const result = await createShortUrlService(url);
 
-  return res.status(201).json(result);
+    return res.status(201).json({
+      success: true,
+      message: "Short URL created successfully.",
+      data: result,
+    });
+  } catch (error) {
+    console.error("createShortUrl error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to create short URL",
+    });
+  }
 };
