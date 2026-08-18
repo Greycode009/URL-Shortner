@@ -5,9 +5,13 @@ dotenv.config();
 if (!process.env.PORT) {
   throw new Error("PORT is not defined in environment variables.");
 }
+if (!process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL is not defined in environment variables.");
+}
 
 const config = {
   PORT: process.env.PORT || 3000,
+  DATABASE_URL: process.env.DATABASE_URL,
 };
 
 export default config;

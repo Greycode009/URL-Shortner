@@ -126,3 +126,5 @@ dist
 !.yarn/sdks
 !.yarn/versions
 
+
+/src/generated/prisma
