@@ -54,3 +54,21 @@ export const redirectShortUrl = async (req, res) => {
     });
   }
 };
+
+export const getUrlStats = async (req, res) => {
+  const { shortCode } = req.params;
+  const urlRecord = await Url.findOne({
+    where: { shortCode },
+  });
+  if (!urlRecord) {
+    return res.status(404).json({
+      success: false,
+      message: "Short URL not found",
+    });
+  }
+  return res.status(200).json({
+    success: true,
+    shortCode: urlRecord.shortCode,
+    clicks: urlRecord.clicks,
+  });
+};
