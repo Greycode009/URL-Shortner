@@ -42,6 +42,8 @@ export const redirectShortUrl = async (req, res) => {
         message: "Short URL not found",
       });
     }
+    urlRecord.clicks += 1;
+    await urlRecord.save();
 
     return res.redirect(urlRecord.originalUrl);
   } catch (error) {

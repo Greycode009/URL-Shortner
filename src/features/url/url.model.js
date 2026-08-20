@@ -11,6 +11,11 @@ const Url = sequelize.define("Url", {
     allowNull: false,
     unique: true,
   },
+  clicks: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0,
+  },
 });
 
 export default Url;

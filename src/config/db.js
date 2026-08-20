@@ -10,7 +10,7 @@ const sequelize = new Sequelize(config.DATABASE_URL, {
 export const connectDB = async () => {
   try {
     await sequelize.authenticate();
-    await sequelize.sync();
+    await sequelize.sync({ alter: true });
     console.log("Database connected successfully");
   } catch (error) {
     console.error("Database connection failed:", error.message);
