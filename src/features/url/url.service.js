@@ -14,7 +14,7 @@ export const generateShortCode = () => {
   return shortCode;
 };
 
-export const createShortUrlService = async (url) => {
+export const createShortUrlService = async (url, expiresAt) => {
   let shortCode;
   let existingUrl;
 
@@ -28,6 +28,7 @@ export const createShortUrlService = async (url) => {
   const urlRecord = await Url.create({
     originalUrl: url,
     shortCode,
+    expiresAt,
   });
 
   return urlRecord;

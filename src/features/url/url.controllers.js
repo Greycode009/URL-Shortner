@@ -2,7 +2,7 @@ import { createShortUrlService } from "./url.service.js";
 import Url from "./url.model.js";
 
 export const createShortUrl = async (req, res) => {
-  const { url } = req.body;
+  const { url, expiresAt } = req.body;
 
   try {
     new URL(url);
@@ -13,7 +13,7 @@ export const createShortUrl = async (req, res) => {
   }
 
   try {
-    const result = await createShortUrlService(url);
+    const result = await createShortUrlService(url, expiresAt);
 
     return res.status(201).json({
       success: true,
@@ -42,6 +42,13 @@ export const redirectShortUrl = async (req, res) => {
         message: "Short URL not found",
       });
     }
+
+    if (urlRecord.expiresAt && new Date() > urlRecord.expiresAt) {
+      return res.status(410).json({
+        message: "Short URL has expired",
+      });
+    }
+
     urlRecord.clicks += 1;
     await urlRecord.save();
 

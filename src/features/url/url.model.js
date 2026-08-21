@@ -1,4 +1,4 @@
-import { DataTypes } from "sequelize";
+import { DataTypes, DATE } from "sequelize";
 import sequelize from "../../config/db.js";
 
 const Url = sequelize.define("Url", {
@@ -15,6 +15,10 @@ const Url = sequelize.define("Url", {
     type: DataTypes.INTEGER,
     allowNull: false,
     defaultValue: 0,
+  },
+  expiresAt: {
+    type: DataTypes.DATE,
+    allowNull: true,
   },
 });
 
