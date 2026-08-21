@@ -2,7 +2,7 @@ import { createShortUrlService } from "./url.service.js";
 import Url from "./url.model.js";
 
 export const createShortUrl = async (req, res) => {
-  const { url, expiresAt } = req.body;
+  const { url, customCode, expiresAt } = req.body;
 
   try {
     new URL(url);
@@ -12,8 +12,20 @@ export const createShortUrl = async (req, res) => {
     });
   }
 
+  if(expiresAt){
+    const date = new Date(expiresAt);
+    if (isNaN(date.getTime()) || date <= new Date()){
+      return res.status(422).json({
+        success: false,
+        message: "Invalid or past Date"
+      })
+    }
+  }
+
   try {
-    const result = await createShortUrlService(url, expiresAt);
+
+    
+    const result = await createShortUrlService(url, expiresAt, customCode);
 
     return res.status(201).json({
       success: true,
