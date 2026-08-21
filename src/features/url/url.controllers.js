@@ -12,19 +12,27 @@ export const createShortUrl = async (req, res) => {
     });
   }
 
-  if(expiresAt){
+  if (expiresAt) {
     const date = new Date(expiresAt);
-    if (isNaN(date.getTime()) || date <= new Date()){
+    if (isNaN(date.getTime()) || date <= new Date()) {
       return res.status(422).json({
         success: false,
-        message: "Invalid or past Date"
-      })
+        message: "Invalid or past Date",
+      });
     }
   }
 
   try {
+    if (customCode) {
+      const exists = await Url.findOne({ where: { shortCode: customCode } });
+      if (exists) {
+        return res.status(409).json({
+          success: false,
+          message: "Custom Code already been use.",
+        });
+      }
+    }
 
-    
     const result = await createShortUrlService(url, expiresAt, customCode);
 
     return res.status(201).json({

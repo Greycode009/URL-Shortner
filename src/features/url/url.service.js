@@ -14,16 +14,22 @@ export const generateShortCode = () => {
   return shortCode;
 };
 
-export const createShortUrlService = async (url, expiresAt) => {
+export const createShortUrlService = async (url, expiresAt, customCode) => {
   let shortCode;
   let existingUrl;
 
-  do {
-    shortCode = generateShortCode();
-    existingUrl = await Url.findOne({
-      where: { shortCode },
-    });
-  } while (existingUrl);
+  if (customCode) {
+    shortCode = customCode;
+  } else {
+    do {
+      shortCode = generateShortCode();
+      existingUrl = await Url.findOne({
+        where: {
+          shortCode,
+        },
+      });
+    } while (existingUrl);
+  }
 
   const urlRecord = await Url.create({
     originalUrl: url,
