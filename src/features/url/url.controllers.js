@@ -94,7 +94,6 @@ export const getUrlStats = async (req, res) => {
     });
   }
   return res.status(200).json({
-    success: true,
     shortCode: urlRecord.shortCode,
     clicks: urlRecord.clicks,
   });
